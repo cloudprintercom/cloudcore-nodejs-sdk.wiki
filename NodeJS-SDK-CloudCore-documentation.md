@@ -52,14 +52,14 @@ yarn add @cloudprinter/cloudcore
 
 ### Quick start
 Once you have completed the installation, you could make the first call. To write an app that uses the SDK, you will create your first NodeJs script that will create a CloudCore client.
-Look at [Authentication](#authentication) to know how to get api key.
+Look at [Authentication](#authentication) to know how to get an API key.
 ```
 const CloudCore = require('@cloudprinter/cloudcore');
 
 const apiKey = '*';
 const cloudCoreClient = new CloudCore.Client(apiKey);
 ```
-After the CloudCore client is created, you can work with cloudprinter api.
+After the CloudCore client is created, you can work with Cloudprinter.com API.
 ```
 cloudCoreClient.order.getList()
     .then(function (response) {
@@ -75,7 +75,7 @@ Authentication is done via a predefined CloudCore API key. The CloudCore API key
 
 ### Error Handling
 #### API errors.
-Errors can happen for many reasons: an expired token, or just used a invalid argument. In these cases, the returned Promise will reject with an Error. You should catch the error and use the information it contains to decide how your app can proceed.
+Errors can happen for many reasons: an expired token, or just used an invalid argument. In these cases, the returned Promise will reject with an Error. You should catch the error and use the information it contains to decide how your app can proceed.
 ```
 const CloudCore = require('@cloudprinter/cloudcore');
 
@@ -132,7 +132,7 @@ cloudCoreClient.order.getInfo(orderReference)
     });
 ```
 #### Add order
-Add a new order including one or more items, addresses, options, and files. Files should be added with a URL from where Cloudprinter can fetch the files when the order has been accepted. An MD5 hash of the file is not required, but if you have one it will save the time of calculation.
+Add a new order including one or more items, addresses, options, and files. Files should be added with a URL from where Cloudprinter.com can fetch the files when the order has been accepted. An MD5 hash of the file is not required, but if you have one it will save the time of calculation.
 Look for more details in [Documentation](http://docs.cloudprinter.com/connected-apps/cloudapps-api-v1-0/#add-order).
 ```
 const CloudCore = require('@cloudprinter/cloudcore');
@@ -205,7 +205,7 @@ cloudCoreClient.order.create(data)
     });
 ```
 #### Reorder
-Reorders use the regular order create method, they just require a few extra parameters. Reorders are done on item level. Only items from a single order can be included in a reorder.
+Reorders use the regular order create method, they just require a few extra parameters. Reorders are done on the item level. Only items from a single order can be included in a reorder.
 Look for more details in [Documentation](http://docs.cloudprinter.com/client/how-to-make-a-reorder/).
 ```
 const CloudCore = require('@cloudprinter/cloudcore');
@@ -318,7 +318,7 @@ cloudCoreClient.order.getLog(orderReference)
 ```
 #### Order quote
 Request an order quote.
-Cloudprinter provides a quote on product prices, shipping options, and shipping prices through the quote API endpoint. Each quote request returns both product prices and shipping options with pricing. Each quote has its unique hash, which has to be included in the order. A quote hash is valid for 48 hours.
+Cloudprinter.com provides a quote on product prices, shipping options, and shipping prices through the quote API endpoint. Each quote request returns both product prices and shipping options with pricing. Each quote has its unique hash, which has to be included in the order. A quote hash is valid for 48 hours.
 
 ```
 const CloudCore = require('@cloudprinter/cloudcore');
@@ -384,7 +384,7 @@ cloudCoreClient.order.quoteInfo(quoteHash)
 ### Product
 
 #### List all products
-Request a list of all cloudprinter products.
+Request a list of all Cloudprinter.com products.
 ```
 const CloudCore = require('@cloudprinter/cloudcore');
 
@@ -420,4 +420,4 @@ cloudCoreClient.product.getInfo(productReference)
 ## Getting Help
 If you get stuck, we're here to help. The following are the best ways to get assistance working through your issue:
 - [Issue Tracker](https://github.com/cloudprintercom/cloudcore-nodejs-sdk/issues) for feature requests and bug reports
-- Email us in Cloudprinter developer support: support@cloudprinter.com
+- Email us in Cloudprinter.com developer support: support@cloudprinter.com
